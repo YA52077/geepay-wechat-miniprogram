@@ -1,0 +1,14 @@
+<navigation-bar title="云禅镜" back="{{false}}" color="black" background="transparent"></navigation-bar>
+<view class="page">
+  <view class="hero-card" bindtap="goPay">
+    <view class="hero-graphic">
+      <view class="circle"></view>
+      <view class="folder folder-back"></view>
+      <view class="folder folder-front"></view>
+      <view class="coin">￥</view>
+    </view>
+    <view class="hero-title">结账买单</view>
+    <view class="hero-subtitle">快速结账买不停</view>
+  </view>
+</view>
+<tab-bar current="home"></tab-bar>

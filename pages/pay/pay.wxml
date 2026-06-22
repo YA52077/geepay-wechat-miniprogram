@@ -1,0 +1,43 @@
+<navigation-bar title="付款" back="{{true}}" bind:back="onBack" color="black" background="transparent"></navigation-bar>
+<view class="page">
+  <view class="brand">
+    <text style="font-weight: bold;">云禅镜</text>
+  </view>
+  <view class="amount-row" style="font-family:Arial, Helvetica, sans-serif ;">
+    <view class="currency">¥</view>
+    <view class="amount-display">
+      <view class="amount-text">{{amount}}</view>
+      <view class="amount-caret"></view>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <input
+    class="note-input"
+    placeholder="添加备注（20字以内）"
+    placeholder-class="note-placeholder"
+    value="{{note}}"
+    maxlength="20"
+    bindinput="onNoteInput"
+  />
+
+  <view class="keyboard-shell">
+    <view class="keyboard-left" style="font-family:Arial, Helvetica, sans-serif ;">
+      <block wx:for="{{keypadRows}}" wx:key="index">
+        <view class="keyboard-row">
+          <block wx:for="{{item}}" wx:key="*this">
+            <view class="key {{item === 'delete' ? 'key-delete' : ''}}" data-key="{{item}}" bindtap="onKeyTap" hover-class="key-active" hover-stay-time="80">
+              <image wx:if="{{item === 'delete'}}" class="delete-icon" src="/static/tabBar/delete.png" mode="aspectFit"></image>
+              <text wx:else>{{item}}</text>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+
+    <view class="confirm-button {{isPaying ? 'confirm-button-disabled' : ''}}" bindtap="submitPayment">
+      <text class="confirm-button-text">确认付款</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,168 @@
+page {
+  min-height: 100vh;
+  /* background: linear-gradient(135deg, #dff5ff 0%, #dce8ff 45%, #f7f7fb 100%); */
+  background:#ffffff
+}
+
+.page {
+  min-height: 100vh;
+  padding: 36rpx 24rpx calc(500rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.order-type-icon {
+  width: 45rpx;
+  height: 45rpx;
+  flex-shrink: 0;
+}
+.brand {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  font-size: 44rpx;
+  line-height: 1.2;
+  font-weight: 2000;
+  color: #1d4ed8;
+}
+
+.amount-row {
+  margin-top: 72rpx;
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  font-size: 78rpx;
+  line-height: 1;
+  color: #000000;
+  font-weight:bold;
+}
+
+.amount-display {
+  flex: 1;
+  min-height: 92rpx;
+  margin-left: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.amount-text {
+  min-width: 24rpx;
+  font-size: 76rpx;
+  line-height: 1;
+  color: #111827;
+  font-weight: bold;
+}
+
+.amount-caret {
+  width: 4rpx;
+  height: 76rpx;
+  margin-left: 10rpx;
+  border-radius: 999rpx;
+  background: #2f7df4;
+  animation: caretBlink 1s step-end infinite;
+}
+
+.divider {
+  height: 2rpx;
+  margin-top: 18rpx;
+  background: rgba(17, 24, 39, 0.12);
+}
+
+.note-input {
+  font-family:'Blockdole';
+  margin-top: 22rpx;
+  font-size: 28rpx;
+  color: #111827;
+}
+
+.note-placeholder {
+  color: #4b5563;
+}
+
+.keyboard-shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 8rpx;
+  padding: 8rpx 8rpx calc(8rpx + env(safe-area-inset-bottom));
+  background: #f0f0f0;
+  box-sizing: border-box;
+}
+
+.keyboard-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 8rpx;
+}
+
+.key {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 8rpx;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54rpx;
+  color: #111827;
+  box-shadow: 0 6rpx 0 rgba(15, 23, 42, 0.08);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease;
+}
+
+.key-active {
+  transform: translateY(6rpx);
+  box-shadow: 0 1rpx 0 rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+}
+
+.key-delete {
+  background: #e5e7eb;
+}
+
+.delete-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.confirm-button {
+  width: 176rpx;
+  flex-shrink: 0;
+  border-radius: 8rpx;
+  background: #2f7df4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-button-disabled {
+  opacity: 0.8;
+}
+
+.confirm-button-text {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

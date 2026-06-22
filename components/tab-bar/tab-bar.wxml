@@ -1,0 +1,8 @@
+<view class="tabbar">
+  <block wx:for="{{items}}" wx:key="key">
+    <view class="tabbar-item {{current === item.key ? 'active' : ''}}" data-key="{{item.key}}" data-url="{{item.url}}" bindtap="onTap">
+      <image class="tabbar-icon" mode="aspectFit" src="{{current === item.key ? item.activeIcon : item.icon}}"></image>
+      <view class="tabbar-text">{{item.text}}</view>
+    </view>
+  </block>
+</view>

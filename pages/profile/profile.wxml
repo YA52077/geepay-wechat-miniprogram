@@ -1,0 +1,102 @@
+<navigation-bar title="订单" back="{{false}}" color="black" background="transparent"></navigation-bar>
+<view class="page">
+  <view wx:if="{{loadingMaskVisible}}" class="loading-mask">
+    <view class="loading-panel">
+      <view class="loading-graphic">
+        <view class="loading-dot loading-dot-1"></view>
+        <view class="loading-dot loading-dot-2"></view>
+        <view class="loading-dot loading-dot-3"></view>
+      </view>
+      <view class="loading-text">订单加载中...</view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view class="tab {{activeTab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onTabChange">
+        {{item.text}}
+      </view>
+    </block>
+  </view>
+
+  <scroll-view
+    class="scroll-area"
+    scroll-y="{{true}}"
+    lower-threshold="120"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    refresher-background="#F5F7F9"
+    bindrefresherrefresh="onRefresherRefresh"
+    bindscrolltolower="onScrollToLower"
+  >
+    <view wx:if="{{loading && !orders.length}}" class="state-block">
+      <view class="state-text">订单加载中...</view>
+    </view>
+
+    <view wx:elif="{{errorMessage && !orders.length}}" class="state-block">
+      <view class="state-text">{{errorMessage}}</view>
+      <view class="retry-button" bindtap="onRetry">重新加载</view>
+    </view>
+
+    <block wx:elif="{{orders.length}}">
+      <view class="order-list">
+        <block wx:for="{{orders}}" wx:key="trade_no">
+          <view class="order-card">
+            <view class="order-head">
+              <view class="order-name">{{item.name}}</view>
+              <view class="order-status {{item.statusClass}}">{{item.status_text}}</view>
+            </view>
+
+            <view class="order-money">¥ {{item.moneyText}}</view>
+
+            <view class="order-meta-row">
+              <view class="order-meta-label">商户单号</view>
+              <view class="order-meta-value">{{item.out_trade_no}}</view>
+            </view>
+            <view class="order-meta-row">
+              <view class="order-meta-label">平台单号</view>
+              <view class="order-meta-value">{{item.trade_no}}</view>
+            </view>
+            <view class="order-meta-row">
+              <view class="order-meta-label">支付方式</view>
+              <view class="order-meta-value order-type-value">
+                <image class="order-type-icon" mode="aspectFit" src="/static/tabBar/wechat.png"></image>
+                <view class="order-type-text">{{item.type}}</view>
+              </view>
+            </view>
+            <view class="order-meta-row">
+              <view class="order-meta-label">创建时间</view>
+              <view class="order-meta-value">{{item.addtime}}</view>
+            </view>
+            <view wx:if="{{item.endtime}}" class="order-meta-row">
+              <view class="order-meta-label">完成时间</view>
+              <view class="order-meta-value">{{item.endtime}}</view>
+            </view>
+            <view wx:if="{{item.showAttach}}" class="order-meta-row">
+              <view class="order-meta-label">备注</view>
+              <view class="order-meta-value">{{item.attach}}</view>
+            </view>
+            <view wx:if="{{item.showRefund}}" class="order-meta-row">
+              <view class="order-meta-label">退款金额</view>
+              <view class="order-meta-value refund-text">¥{{item.refundMoneyText}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view wx:if="{{loadingMore}}" class="list-footer">加载更多中...</view>
+      <view wx:elif="{{!hasMore}}" class="list-footer">没有更多订单了</view>
+    </block>
+
+    <view wx:else class="empty-state">
+      <view class="empty-illustration">
+        <view class="screen"></view>
+        <view class="side-panel"></view>
+        <view class="person-head"></view>
+        <view class="person-body"></view>
+      </view>
+      <view class="empty-text">暂无订单</view>
+    </view>
+  </scroll-view>
+</view>
+<tab-bar current="mine"></tab-bar>
